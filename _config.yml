@@ -1,0 +1,29 @@
+title: Maciej Głazek
+description: >-
+  Marketing analytics, algo trading and agentic AI: notes, case studies and
+  what I learn along the way.
+url: "https://mglaz.github.io"
+baseurl: ""
+author: Maciej Głazek
+
+github_username: mglaz
+linkedin_username: maciej-glazek
+
+theme: minima
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+permalink: /:categories/:year/:month/:day/:title/
+
+header_pages:
+  - marketing-analytics.md
+  - agentic-ai.md
+  - algo-trading.md
+  - about.md
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
