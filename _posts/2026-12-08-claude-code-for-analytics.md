@@ -10,10 +10,11 @@ Most Claude Code advice is written for software engineers. In analytics the code
 
 So instead of generic tips, here is each practice with the project where it mattered for me. It builds on Anthropic's [Claude Code best practices](https://code.claude.com/docs/en/best-practices), as of December 2026.
 
-<!-- TODO(Maciej): section 1 needs a real example. See the PR questions. -->
 ## 1. Start plain, add setup only when it earns its place
 
-Claude Code is good out of the box. A fresh session with a plain, specific prompt gets most typical tasks done, with no custom configuration.
+**The project:** almost everything I build. My projects usually start from an empty folder, not an existing codebase, so there's nothing for Claude to read yet.
+
+Claude Code is good out of the box. A fresh session with a plain, specific description of what I want gets the first version built, with no custom configuration.
 
 So I don't start with an elaborate setup. I add a rule, a skill or a hook only after I've seen Claude get the same thing wrong twice. Every practice below earned its place that way.
 
@@ -41,27 +42,26 @@ What doesn't belong there is anything Claude can read for itself, like the folde
 - **Scope rules to where they apply.** A rule file can carry a `paths:` list, so SQL conventions only load when Claude works in the SQL folder.
 - **Check what loaded.** `/context` shows which memory files are in the session.
 
-<!-- TODO(Maciej): section 4 needs the specifics of your credential-hygiene controls. See the PR questions. -->
 ## 4. Guidelines go in CLAUDE.md, guarantees go in configuration
 
-**The project:** my day-to-day setup. Claude Code connects to the warehouse, GitLab, Jira and Slack, so credentials sit close to everything it does. That's why I added credential-hygiene controls.
+**The project:** my day-to-day setup. Claude Code connects to the warehouse, GitLab, Jira and Slack, so credentials sit close to everything it does.
 
-Claude follows `CLAUDE.md` almost every time, but it may decide a guideline doesn't apply. For credentials, "almost" isn't good enough. Those rules belong in a deny rule or a hook, which Claude Code enforces whatever the model decides.
+What I did: kept every secret in a `.env` file, loaded it in code, and told Claude in `CLAUDE.md` never to read that file. It worked. But it's a guideline, and Claude is allowed to decide a guideline doesn't apply. For credentials, "almost always" isn't good enough.
 
-A minimal version looks like this:
+What I'd do now: make it a deny rule, which Claude Code itself enforces whatever the model decides. Deny rules hold in every permission mode, including auto mode.
 
 ```json
 {
   "permissions": {
     "ask": ["Bash(git push *)"],
-    "deny": ["Read(./.env)", "Read(./secrets/**)"]
+    "deny": ["Read(./.env)", "Read(./.env.local)", "Read(./secrets/**)"]
   }
 }
 ```
 
 Know where the edges are. Rules match tool calls, not intent, so a script that opens the file isn't caught by a `Read` rule. For an operating-system limit on files and network, also turn on the sandbox with `/sandbox`.
 
-Keep the enforced set small. Every rule occasionally fires when it shouldn't, and someone has to maintain it.
+Keep the enforced set small, and use it only for rules that can't have exceptions. Everything else can stay a guideline in `CLAUDE.md`.
 
 ## 5. Define "done" and give Claude a way to check it
 
@@ -105,14 +105,13 @@ Check that every requirement is met, that the method matches the spec, and that 
 headline number traces to a query. Report only gaps that affect correctness. Skip style.
 ```
 
-<!-- TODO(Maciej): confirm how you used Claude Code on the pricing experiment. See the PR questions. -->
 ## 7. Plan first, then build from the plan
 
-**The project:** a 60-day partner pricing experiment that I took over partway through and delivered. The method was difference-in-differences with bootstrap confidence intervals, a Poisson power analysis and a screen across markets to pick controls.
+**The project:** a 60-day partner pricing experiment that I took over and delivered. It came with a vague Jira ticket and nothing else, so defining the question was most of the work.
 
-The deliverables were a readout, a methodology guide and a re-test spec. Writing the method down first was what made the readout defensible, and the spec is what lets someone run it again.
+I wrote the method down before touching the analysis: difference-in-differences with bootstrap confidence intervals, a Poisson power analysis, and a screen across markets to choose controls. The deliverables were a readout, a methodology guide and a re-test spec. Writing the method first is what made the readout defensible, and the spec is what lets someone run it again.
 
-That's the same workflow Anthropic recommends for Claude Code. Brainstorm with Claude, write the result to a spec file, then start a fresh session and build from the spec with clean context.
+That's the workflow Anthropic recommends for Claude Code, and how I'd run it there today. Turn the vague ticket into a spec by brainstorming with Claude, save it to a file, then start a fresh session and build from the spec with clean context.
 
 ## 8. Turn repeatable jobs into skills
 
@@ -126,35 +125,37 @@ Any job you do every month is a skill waiting to be written. A skill holds the d
 
 But every connected server adds its tool names and instructions to the context, whether you use them or not. Turn off the ones a project doesn't need.
 
-<!-- TODO(Maciej): section 10 needs a real example. See the PR questions. -->
 ## 10. Effort is a setting, not a phrase
 
-"Think step by step", "think hard" and "be thorough" are ordinary prompt text, not switches. They nudge Claude within its current effort level but can't raise it. For a hard modelling question, raise the [effort level](https://code.claude.com/docs/en/model-config#adjust-effort-level) instead, or use `ultrathink` for deeper reasoning on a single turn.
+**The project:** the brand alignment rebuild. Claude had a lot to take in at once: a brand-compliance tool covering 20+ languages, how its previous version behaved, and the plan for a rubric of about 250 rules. That's the kind of task where depth of reasoning matters most.
 
-## 11. Let it run unattended, with limits
+"Think step by step", "think hard" and "be thorough" are ordinary prompt text, not switches. They nudge Claude within its current effort level but can't raise it. For a task like that, raise the [effort level](https://code.claude.com/docs/en/model-config#adjust-effort-level) instead, or use `ultrathink` for deeper reasoning on a single turn.
 
-**The project:** the partner website monitor. A single unattended run covers the whole partner network, thousands of pages, with no one watching.
+## 11. Let it run unattended, with rules in code
 
-That only works when five questions have clear answers. For any unattended Claude Code run, items 3 and 4 map to permission rules or the sandbox, and to `--max-turns` or `--max-budget-usd`.
+**The project:** the partner website monitor. A single unattended run covers the whole partner network, thousands of pages, through the API with no one watching.
 
-<!-- TODO(Maciej): confirm items 3 to 5 match how the monitor actually runs. See the PR questions. -->
-1. **Does it know what done looks like?** Every page has a verdict against the approved documents.
-2. **Can it check its own work?** Code checks on every claim the judge makes.
-3. **What may it touch?** Read access to the pages and documents, and nothing that changes them.
-4. **What stops it?** A fixed list of pages and a spend limit.
-5. **Who signs off?** Flags go to the compliance team, not straight to partners.
+The hard limit wasn't time or cost. It was the context window, and how many governance rules a model can reliably follow at once. Asking Claude to apply every rule on every page, in every review, didn't hold up. What helped was moving checks out of the prompt and into code, so the model only judged what code couldn't.
 
-`claude -p` runs a single prompt and exits, so it fits in a script or a scheduled job. For recurring work, `/loop` repeats a prompt inside an open session, and `/schedule` sets up a cloud task that runs while your laptop is closed.
+The same thinking applies to unattended Claude Code runs. `claude -p` runs a single prompt and exits, so it fits in a script or a scheduled job. Before letting one go, make sure five questions have answers:
 
-<!-- TODO(Maciej): section 12 needs your own before/after habits. See the PR questions. -->
+1. **Does it know what done looks like?** A spec, a goal or a check it has to pass.
+2. **Can it check its own work?** A reconciliation script, a `Stop` hook, a review step.
+3. **What may it touch?** Permission rules, the sandbox, one branch it may push to.
+4. **What stops it?** `--max-turns`, `--max-budget-usd`, a spend limit.
+5. **Who signs off?** A person approves anything you can't take back.
+
+For recurring work, `/loop` repeats a prompt inside an open session, and `/schedule` sets up a cloud task that runs while your laptop is closed.
+
 ## 12. Habits you can drop
 
-Some popular advice was a workaround for older models:
+**My own:** pasting everything into one giant starting prompt. I now build up context step by step: a spec file, a context file, then the work. Claude gets a clear plan to follow instead of a wall of text to sort through, and the files outlive the session.
+
+A few more that Anthropic's guidance says are workarounds for older models:
 
 - **ALL CAPS and "IMPORTANT".** Current models follow a plainly worded line, and shouting makes Claude over-apply the rule. If a rule can't bend, make it a deny rule or a hook.
 - **"Keep going, don't stop until done."** This now causes over-work more often than it fixes a stall. Give Claude a check to pass instead.
 - **Describing your folder structure in CLAUDE.md.** Claude reads the repo itself.
-- **Subagents just to save context.** Context windows are large and compaction is automatic. Subagents are still worth it for parallel work and independent review.
 
 `/clear` between unrelated tasks still matters, though. A focused session gives better answers and costs less.
 
