@@ -1,6 +1,7 @@
 ---
 title: "Claude Code for analytics work: the practices that actually matter"
-categories: [agentic-ai]
+categories: [agentic-ai, marketing-analytics]
+permalink: /agentic-ai/2026/12/08/claude-code-for-analytics/
 description: "Claude Code best practices, each grounded in a real marketing analytics project: MMM, experiments, attribution, reporting and LLM compliance tools."
 ---
 
