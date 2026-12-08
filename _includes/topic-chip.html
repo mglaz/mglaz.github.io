@@ -1,0 +1,1 @@
+{% assign t = site.topics | where: "slug", include.slug | first %}{% if t %}<a class="chip" href="{{ '/' | append: t.slug | append: '/' | relative_url }}">{{ t.name }}</a>{% endif %}

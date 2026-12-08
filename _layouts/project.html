@@ -1,0 +1,20 @@
+---
+layout: default
+---
+<article class="wrap narrow project">
+  <a class="back" href="{{ '/projects/' | relative_url }}">← All projects</a>
+  <header class="post-header">
+    <h1>{{ page.title }}</h1>
+    {% if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
+  </header>
+  <dl class="facts">
+    {% if page.question %}<div><dt>Business question</dt><dd>{{ page.question }}</dd></div>{% endif %}
+    {% if page.data %}<div><dt>Data</dt><dd>{{ page.data }}</dd></div>{% endif %}
+    {% if page.tools %}<div><dt>Tools</dt><dd class="tools">{% for tool in page.tools %}<span>{{ tool }}</span>{% endfor %}</dd></div>{% endif %}
+    {% if page.status %}<div><dt>Status</dt><dd>{{ page.status }}</dd></div>{% endif %}
+  </dl>
+  {% if page.links %}
+  <p class="buttons">{% for l in page.links %}<a class="button{% if forloop.first %} primary{% endif %}" href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>
+  {% endif %}
+  <div class="prose">{{ content }}</div>
+</article>

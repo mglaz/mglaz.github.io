@@ -1,0 +1,10 @@
+<div class="ticker" aria-label="Topics and latest post">
+  <div class="wrap ticker-inner">
+    {% for t in site.topics %}{% assign n = site.categories[t.slug] | size %}
+    <a href="{{ '/' | append: t.slug | append: '/' | relative_url }}"><b>{{ t.code }}</b>{% if n > 0 %}<span class="tick-up">▲ {{ n }} post{% if n != 1 %}s{% endif %}</span>{% else %}<span class="tick-flat">— 0</span>{% endif %}</a>
+    {% endfor %}
+    {% assign latest = site.posts | first %}{% if latest %}
+    <a href="{{ latest.url | relative_url }}"><b>LATEST</b>{{ latest.title | truncate: 48 }} <span class="tick-up">{{ latest.date | date: "%d.%m" }}</span></a>
+    {% endif %}
+  </div>
+</div>

@@ -1,5 +1,6 @@
 ---
 layout: home
+headline: Measurement, experiments and AI agents, written up in public.
 ---
 
-Notes from a marketing data analyst learning in public: measurement and experimentation, algorithmic trading, and building with LLMs and agents.
+I'm Maciej, a marketing data analyst in Warsaw. I build marketing mix models, design causal experiments and ship LLM tools in Python. This is where I write up what I learn, with the code and the charts.

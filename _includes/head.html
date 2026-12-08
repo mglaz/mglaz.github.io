@@ -1,0 +1,12 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0d10">
+{% seo %}
+{% feed_meta %}
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+{% if page.charts %}
+<script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+<script src="{{ '/assets/js/charts.js' | relative_url }}" defer></script>
+{% endif %}
