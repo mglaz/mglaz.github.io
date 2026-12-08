@@ -46,9 +46,9 @@ What doesn't belong there is anything Claude can read for itself, like the folde
 
 **The project:** my day-to-day setup. Claude Code connects to the warehouse, GitLab, Jira and Slack, so credentials sit close to everything it does.
 
-What I did: kept every secret in a `.env` file, loaded it in code, and told Claude in `CLAUDE.md` never to read that file. It worked. But it's a guideline, and Claude is allowed to decide a guideline doesn't apply. For credentials, "almost always" isn't good enough.
+What I did at first: kept every secret in a `.env` file, loaded it in code, and told Claude in `CLAUDE.md` never to read that file. It worked. But it's a guideline, and Claude is allowed to decide a guideline doesn't apply. For credentials, "almost always" isn't good enough.
 
-What I'd do now: make it a deny rule, which Claude Code itself enforces whatever the model decides. Deny rules hold in every permission mode, including auto mode.
+What I did later: made it a deny rule, which Claude Code itself enforces whatever the model decides. Deny rules hold in every permission mode, including auto mode.
 
 ```json
 {
