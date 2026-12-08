@@ -1,0 +1,150 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Illustrative example: simulated weekly response curves for two channels.",
+  "height": 320,
+  "data": {
+    "values": [
+      {
+        "spend": 0,
+        "channel": "Search",
+        "ftds": 0
+      },
+      {
+        "spend": 10,
+        "channel": "Search",
+        "ftds": 62
+      },
+      {
+        "spend": 20,
+        "channel": "Search",
+        "ftds": 104
+      },
+      {
+        "spend": 30,
+        "channel": "Search",
+        "ftds": 132
+      },
+      {
+        "spend": 40,
+        "channel": "Search",
+        "ftds": 151
+      },
+      {
+        "spend": 50,
+        "channel": "Search",
+        "ftds": 163
+      },
+      {
+        "spend": 60,
+        "channel": "Search",
+        "ftds": 171
+      },
+      {
+        "spend": 0,
+        "channel": "Social",
+        "ftds": 0
+      },
+      {
+        "spend": 10,
+        "channel": "Social",
+        "ftds": 31
+      },
+      {
+        "spend": 20,
+        "channel": "Social",
+        "ftds": 60
+      },
+      {
+        "spend": 30,
+        "channel": "Social",
+        "ftds": 86
+      },
+      {
+        "spend": 40,
+        "channel": "Social",
+        "ftds": 108
+      },
+      {
+        "spend": 50,
+        "channel": "Social",
+        "ftds": 126
+      },
+      {
+        "spend": 60,
+        "channel": "Social",
+        "ftds": 140
+      }
+    ]
+  },
+  "encoding": {
+    "x": {
+      "field": "spend",
+      "type": "quantitative",
+      "title": "Weekly spend (k EUR)"
+    },
+    "y": {
+      "field": "ftds",
+      "type": "quantitative",
+      "title": "First-time deposits"
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "line",
+        "interpolate": "monotone"
+      },
+      "encoding": {
+        "color": {
+          "field": "channel",
+          "type": "nominal",
+          "legend": null
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point"
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "channel",
+            "title": "Channel"
+          },
+          {
+            "field": "spend",
+            "title": "Spend (k EUR)"
+          },
+          {
+            "field": "ftds",
+            "title": "FTDs"
+          }
+        ],
+        "color": {
+          "field": "channel",
+          "type": "nominal",
+          "legend": null
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.spend == 60"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "fontSize": 12
+      },
+      "encoding": {
+        "text": {
+          "field": "channel"
+        }
+      }
+    }
+  ]
+}

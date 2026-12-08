@@ -1,0 +1,36 @@
+---
+layout: default
+---
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">{{ site.tagline }}</p>
+    <h1>{{ page.headline | default: site.title }}</h1>
+    <div class="hero-text">{{ content }}</div>
+    <p class="buttons">
+      <a class="button primary" href="{{ '/writing/' | relative_url }}">Read the writing</a>
+      <a class="button" href="https://www.linkedin.com/in/{{ site.linkedin_username }}">LinkedIn</a>
+      <a class="button" href="https://github.com/{{ site.github_username }}">GitHub</a>
+    </p>
+  </div>
+</section>
+<div class="wrap">
+  {% assign projects = site.projects | sort: "order" %}
+  {% if projects.size > 0 %}
+  <section class="section">
+    <h2>Projects</h2>
+    <div class="grid">{% for p in projects limit: 4 %}{% include project-card.html project=p %}{% endfor %}</div>
+  </section>
+  {% endif %}
+  <section class="section">
+    <h2>Latest writing</h2>
+    {% include post-list.html posts=site.posts %}
+  </section>
+  <section class="section">
+    <h2>Topics</h2>
+    <div class="topics">
+      {% for t in site.topics %}{% assign n = site.categories[t.slug] | size %}
+      <a class="topic" href="{{ '/' | append: t.slug | append: '/' | relative_url }}"><strong>{{ t.name }}</strong><span>{{ n }} post{% if n != 1 %}s{% endif %}</span></a>
+      {% endfor %}
+    </div>
+  </section>
+</div>

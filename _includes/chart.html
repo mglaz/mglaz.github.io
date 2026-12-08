@@ -1,0 +1,16 @@
+{%- comment -%}
+Interactive Vega-Lite chart. Needs `charts: true` in the page's front matter.
+  spec:    path to a Vega-Lite JSON file, e.g. /assets/charts/my-chart.json (Altair: chart.save("...json"))
+  caption: one sentence that states the finding
+  data:    optional path to the CSV behind the chart, shown as a download link
+  height:  optional minimum height in pixels (default 300)
+{%- endcomment -%}
+<figure class="chart">
+  <div class="chart-mount" data-spec="{{ include.spec | relative_url }}" style="min-height: {{ include.height | default: 300 }}px" role="img" aria-label="{{ include.caption | escape }}"></div>
+  {% if include.caption or include.data %}
+  <figcaption>
+    {{ include.caption }}
+    {% if include.data %}<a class="data-link" href="{{ include.data | relative_url }}">Download the data (CSV)</a>{% endif %}
+  </figcaption>
+  {% endif %}
+</figure>

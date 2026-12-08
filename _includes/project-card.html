@@ -1,0 +1,6 @@
+<a class="card" href="{{ include.project.url | relative_url }}">
+  {% if include.project.status %}<span class="status">{{ include.project.status }}</span>{% endif %}
+  <h3>{{ include.project.title }}</h3>
+  <p>{{ include.project.summary }}</p>
+  {% if include.project.tools %}<div class="tools">{% for tool in include.project.tools %}<span>{{ tool }}</span>{% endfor %}</div>{% endif %}
+</a>

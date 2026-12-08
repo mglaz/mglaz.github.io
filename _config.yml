@@ -9,18 +9,45 @@ author: Maciej Głazek
 github_username: mglaz
 linkedin_username: maciej-glazek
 
-theme: minima
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
 
 permalink: /:categories/:year/:month/:day/:title/
 
-header_pages:
-  - marketing-analytics.md
-  - agentic-ai.md
-  - algo-trading.md
-  - about.md
+tagline: Marketing data analyst · measurement, experimentation and AI automation
+
+topics:
+  - slug: marketing-analytics
+    name: Marketing analytics
+  - slug: agentic-ai
+    name: Agentic AI
+  - slug: algo-trading
+    name: Algo trading
+
+nav:
+  - title: Writing
+    url: /writing/
+  - title: Projects
+    url: /projects/
+  - title: About
+    url: /about/
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+  - scope: { path: "" }
+    values: { layout: page }
+
+sass:
+  style: compressed
 
 exclude:
   - README.md
