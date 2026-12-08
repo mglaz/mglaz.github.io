@@ -20,10 +20,13 @@ tagline: Marketing data analyst · measurement, experimentation and AI automatio
 topics:
   - slug: marketing-analytics
     name: Marketing analytics
+    code: MKT.ANALYTICS
   - slug: agentic-ai
     name: Agentic AI
+    code: AGENTIC.AI
   - slug: algo-trading
     name: Algo trading
+    code: ALGO.TRADING
 
 nav:
   - title: Writing

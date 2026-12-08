@@ -1,12 +1,12 @@
 // Renders every .chart-mount on the page with Vega-Lite, styled to match the site.
 // Categorical colours are a CVD-validated palette, stepped separately for light and dark mode.
 (function () {
-  // The site is dark-only (graphite theme), so charts always use the dark steps.
+  // The site is dark-only (market terminal theme), so charts always use the dark steps.
   var dark = { matches: true, addEventListener: function () {} };
 
   function theme(isDark) {
     var t = isDark
-      ? { text: "#e6e8eb", muted: "#99a0a8", grid: "#2a2e34", bg: "#121417",
+      ? { text: "#dfe4ea", muted: "#8e98a4", grid: "#1f242b", bg: "#0b0d10",
           range: ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"] }
       : { text: "#191919", muted: "#5c6370", grid: "#e3e6ea", bg: "#ffffff",
           range: ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"] };
