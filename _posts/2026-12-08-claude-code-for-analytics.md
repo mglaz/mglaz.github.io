@@ -162,6 +162,6 @@ A few more that Anthropic's guidance says are workarounds for older models:
 
 ## What's next
 
-I'm turning each of these into a short video with the same examples. If there's one you'd like to see first, let me know on [LinkedIn](https://www.linkedin.com/in/maciej-glazek).
+I'm turning each of these into a short video with the same examples. If there's one you'd like to see first, let me know on [LinkedIn](https://www.linkedin.com/in/maciej-g%C5%82azek/).
 
 **Sources:** [Claude Code best practices](https://code.claude.com/docs/en/best-practices), [permissions](https://code.claude.com/docs/en/permissions), [sandboxing](https://code.claude.com/docs/en/sandboxing), [hooks](https://code.claude.com/docs/en/hooks), [headless mode](https://code.claude.com/docs/en/headless), [scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks).

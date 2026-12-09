@@ -70,4 +70,4 @@ And a few more fun ones:
 - An option to put the title, artist and album on one line that scrolls sideways when it doesn't fit.
 - Designable backgrounds for the window: flowing colour that reacts to the cursor, to the music, or to the album cover.
 
-If there's something you'd like to see in it, message me on [LinkedIn](https://www.linkedin.com/in/maciej-glazek). I'd like to hear it.
+If there's something you'd like to see in it, message me on [LinkedIn](https://www.linkedin.com/in/maciej-g%C5%82azek/). I'd like to hear it.

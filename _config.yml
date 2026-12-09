@@ -7,7 +7,7 @@ baseurl: ""
 author: Maciej Głazek
 
 github_username: mglaz
-linkedin_username: maciej-glazek
+linkedin_username: "maciej-g%C5%82azek"
 
 plugins:
   - jekyll-feed

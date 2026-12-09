@@ -12,4 +12,4 @@ This blog is where I write up what I learn: courses I take, projects I build and
 - **[Agentic AI]({{ "/agentic-ai/" | relative_url }})**: working with Claude and other frontier models, agents and course notes
 - **[Algo trading]({{ "/algo-trading/" | relative_url }})**: strategies, backtests and the tooling around them
 
-Find me on [GitHub](https://github.com/mglaz) and [LinkedIn](https://www.linkedin.com/in/maciej-glazek).
+Find me on [GitHub](https://github.com/mglaz) and [LinkedIn](https://www.linkedin.com/in/maciej-g%C5%82azek/).
