@@ -5,9 +5,8 @@ description: "A small Firefox extension that keeps YouTube Music's controls on t
 ---
 
 <!-- DRAFT for Maciej to read. Not published: files in _drafts/ never are.
-     Before publishing: add a screenshot (see the note below), merge PR #5 in
-     ytmusic-mini-player so the README matches, then move this file to
-     _posts/ with a date in the name. -->
+     Before publishing: merge PR #5 in ytmusic-mini-player so the README
+     matches, then move this file to _posts/ with a date in the name. -->
 
 I listen to YouTube Music while I work, and I kept switching back to its tab just to skip a song, like one, or turn the volume down. Firefox already has picture-in-picture for videos: a small window that floats on top of everything. I wanted the same for the music player bar.
 
@@ -15,10 +14,7 @@ So I built it: a Firefox extension that "unpins" YouTube Music's player into a s
 
 The code is on GitHub: [mglaz/ytmusic-mini-player](https://github.com/mglaz/ytmusic-mini-player).
 
-<!-- SCREENSHOT: the mini-player floating over another window. Save it as
-     /assets/img/ytmusic-mini-player.png and uncomment:
-![The mini-player floating over YouTube Music's queue](/assets/img/ytmusic-mini-player.png)
--->
+![The mini-player: cover, title, artist and album, progress, controls and a vertical volume bar, in a small floating Firefox window](/assets/img/ytmusic-mini-player.png)
 
 It's a simple project, and I'll admit that up front. But it was very satisfying to go from "I wish this existed" to using it the next day. It was also a good way to practise working with an AI coding tool on something that isn't my day job.
 
