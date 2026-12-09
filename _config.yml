@@ -27,6 +27,9 @@ topics:
   - slug: algo-trading
     name: Algo trading
     code: ALGO.TRADING
+  - slug: side-projects
+    name: Side projects
+    code: SIDE.PROJECTS
 
 nav:
   - title: Writing
