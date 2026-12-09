@@ -56,7 +56,7 @@ The workflow that made this work: Claude built, I tested in Firefox and pasted b
 
 ## What I'd still like
 
-A completely clean look. The window still has the operating system's title bar and Firefox's address strip. Browsers keep the strip on purpose, so a website can't open a window that pretends to be something else. Extensions can't remove it either. I looked for other extensions that had solved this; the closest one uses the same kind of window and has the same strip. There may be a workaround through Firefox's own style settings, but I'm not going to try it. I just wish it worked as elegantly as Firefox's picture-in-picture for YouTube videos.
+A completely clean look. The window still has the operating system's title bar and Firefox's address strip. Browsers keep the strip on purpose, so a website can't open a window that pretends to be something else. Extensions can't remove it either. I looked for other extensions that had solved this; the closest one uses the same kind of window and has the same strip. There might be a workaround through Firefox's own style settings, but I just wish it worked as elegantly as Firefox's picture-in-picture for YouTube videos.
 
 ## What's next
 
