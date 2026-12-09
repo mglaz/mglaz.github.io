@@ -30,7 +30,7 @@ I used the practices from my [earlier post on Claude Code](/agentic-ai/2026/12/0
 
 **Plan first, in a separate conversation.** Before any code, I wrote a spec with Claude: the goal, what's in and out of scope, how it should work, the layout, and a definition of done. "Done" meant a working demo on my machine: it floats over other apps, shows the right song, every control works both ways, it resizes cleanly, and it only asks for access to music.youtube.com. Setup and building then happened in fresh Claude Code sessions that started from the spec.
 
-**Tell Claude what it can't see.** Claude Code can't sign in to my YouTube Music or click around my Firefox. YouTube Music's page structure isn't documented and changes without notice. I wrote both in `CLAUDE.md`, so Claude planned around them. Instead of guessing how the real page behaves, it gave me exact test steps and told me what to send back. Every lookup into YouTube Music's page lives in one file, and if one stops working the mini-player says so ("Shuffle button not found") instead of quietly doing nothing.
+**Tell Claude what it can't see.** Claude Code doesn't have access to my YouTube Music account or my Firefox. I kept it that way on purpose, and did all the testing myself. YouTube Music's page structure also isn't documented and changes without notice. I wrote both in `CLAUDE.md`, so Claude planned around them. Instead of guessing how the real page behaves, it gave me exact test steps and told me what to send back. Every lookup into YouTube Music's page lives in one file, and if one stops working the mini-player says so ("Shuffle button not found") instead of quietly doing nothing.
 
 **Guarantees in configuration, not just instructions.** Claude has to ask before pushing to GitHub, and it isn't allowed to read my Firefox profile folders, where cookies and logins live. Before it can say a task is finished, a hook runs lint, the extension linter and the tests, and sends it back to work if anything fails.
 
@@ -47,8 +47,8 @@ From the first spike to a finished MVP took one afternoon. It's about 700 lines 
 The interesting parts were the surprises, and almost all of them came from testing in the real browser:
 
 - **The window's shape can't be locked.** Firefox only lets a page resize its window within a few seconds of a click inside it. So when you resize, the player keeps its proportions and black bars fill the rest, like video picture-in-picture.
-- **The window can't be moved from code.** You move it by the title bar, or with Alt+drag on Linux.
-- **Volume taught me the most.** Setting the volume directly on the audio worked, but YouTube Music's own volume slider stayed at 100%. The test log made that obvious at a glance. So the mini-player now goes through YouTube Music's own volume control, and the two always agree.
+- **The window can't be moved from code.** You move it by the title bar, or with Alt+drag on Linux desktops that support it.
+- **Volume taught me the most.** Setting the volume directly on the audio worked, but YouTube Music's own volume slider stayed at 100%. The test log made that obvious at a glance. So the mini-player now goes through YouTube Music's own volume control, and the two stay in sync.
 - **The toolbar button didn't make it.** Firefox only opens this kind of window after a click inside the web page. A click on an extension's toolbar icon doesn't count, so I dropped the toolbar button.
 - **The shape changed twice.** It started about twice as wide as tall. I tried 4:1, then settled on 5:1, so it covers less of the screen.
 
@@ -60,11 +60,17 @@ A completely clean look. The window still has the operating system's title bar a
 
 ## What's next
 
-There are more fun features on the list:
+First, publishing it on the Firefox add-ons store. That means a proper name, a logo, and passing Mozilla's review, and I want to see what that review actually checks.
 
-- Publishing it on the Firefox add-ons store. That means a proper name, a logo, and passing Mozilla's review, and I want to see what that review actually checks.
+The bigger plan for version 2 is to make the YouTube Music tab disappear:
+
+- **The tab becomes the mini-player.** Instead of a floating window next to a full tab, the tab itself shrinks into the compact player, with a button to pop it back out into a normal window.
+- **Pick music from the extension:** saved playlists, and a box to paste a playlist link into.
+- **Start a mix from a song you like** with one button, so it's seamless from there.
+
+And a few more fun ones:
+
 - An option to put the title, artist and album on one line that scrolls sideways when it doesn't fit.
 - Designable backgrounds for the window: flowing colour that reacts to the cursor, to the music, or to the album cover.
-- Running YouTube Music out of sight, with saved playlists played straight from the mini-player.
 
 If there's something you'd like to see in it, message me on [LinkedIn](https://www.linkedin.com/in/maciej-glazek). I'd like to hear it.
