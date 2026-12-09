@@ -56,7 +56,7 @@ The workflow that made this work: Claude built, I tested in Firefox and pasted b
 
 ## What I'd still like
 
-A completely clean look. The window still has the operating system's title bar and Firefox's address strip. Browsers keep the strip on purpose, so a website can't open a window that pretends to be something else. Extensions can't remove it either. I looked for other extensions that had solved this; the closest one uses the same kind of window and has the same strip. There may be a personal workaround through Firefox's own style settings, and I'm going to try it.
+A completely clean look. The window still has the operating system's title bar and Firefox's address strip. Browsers keep the strip on purpose, so a website can't open a window that pretends to be something else. Extensions can't remove it either. I looked for other extensions that had solved this; the closest one uses the same kind of window and has the same strip. There may be a workaround through Firefox's own style settings, but I'm not going to try it. I just wish it worked as elegantly as Firefox's picture-in-picture for YouTube videos.
 
 ## What's next
 
@@ -70,6 +70,7 @@ The bigger plan for version 2 is to make the YouTube Music tab disappear:
 
 And a few more fun ones:
 
+- Different layouts: even wider, square, or tall.
 - An option to put the title, artist and album on one line that scrolls sideways when it doesn't fit.
 - Designable backgrounds for the window: flowing colour that reacts to the cursor, to the music, or to the album cover.
 
