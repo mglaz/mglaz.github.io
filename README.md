@@ -11,7 +11,7 @@ Add a Markdown file to `_posts/` named `YYYY-MM-DD-short-title.md`:
 ```markdown
 ---
 title: "Post title"
-categories: [agentic-ai]   # one of: marketing-analytics, agentic-ai, algo-trading
+categories: [agentic-ai]   # one or more of: marketing-analytics, agentic-ai, algo-trading, side-projects
 description: "One sentence shown under the title and in post lists."
 ---
 
