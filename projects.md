@@ -1,4 +1,5 @@
 ---
+description: "Case studies by Maciej Głazek: the question, the method, the result and the code."
 title: Projects
 permalink: /projects/
 lead: Case studies with the question, the method, the result and the code.

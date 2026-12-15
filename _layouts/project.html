@@ -16,5 +16,5 @@ layout: default
   {% if page.links %}
   <p class="buttons">{% for l in page.links %}<a class="button{% if forloop.first %} primary{% endif %}" href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>
   {% endif %}
-  <div class="prose">{{ content }}</div>
+  <div class="prose">{{ content | replace: '<img src=', '<img loading="lazy" decoding="async" src=' }}</div>
 </article>

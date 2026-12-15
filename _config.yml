@@ -4,7 +4,16 @@ description: >-
   what I learn along the way.
 url: "https://mglaz.github.io"
 baseurl: ""
-author: Maciej Głazek
+author:
+  name: Maciej Głazek
+  url: https://mglaz.github.io/about/
+
+# Used by jekyll-seo-tag to describe the site owner as a Person (sameAs links).
+social:
+  name: Maciej Głazek
+  links:
+    - https://www.linkedin.com/in/maciej-g%C5%82azek/
+    - https://github.com/mglaz
 
 github_username: mglaz
 linkedin_username: "maciej-g%C5%82azek"
@@ -12,6 +21,7 @@ linkedin_username: "maciej-g%C5%82azek"
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
+  - jekyll-sitemap
 
 permalink: /:categories/:year/:month/:day/:title/
 
@@ -51,6 +61,9 @@ defaults:
     values: { layout: project }
   - scope: { path: "" }
     values: { layout: page }
+  # Default social preview image; a post can override it with `image:` in its front matter.
+  - scope: { path: "" }
+    values: { image: /assets/img/social-preview.png }
 
 sass:
   style: compressed
