@@ -2,6 +2,7 @@
 title: "A floating mini-player for YouTube Music, built with Claude Code in a day"
 categories: [side-projects, agentic-ai]
 permalink: /side-projects/2026/12/09/ytmusic-mini-player/
+image: /assets/img/ytmusic-mini-player.png
 description: "A small Firefox extension that keeps YouTube Music's controls on top of every window, and what building it with Claude Code taught me about specs, spikes and testing what the AI can't see."
 ---
 I listen to YouTube Music while I work, and I kept switching back to its tab just to skip a song, like one, or turn the volume down. Firefox already has picture-in-picture for videos: a small window that floats on top of everything. I wanted the same for the music player bar.

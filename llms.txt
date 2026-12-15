@@ -1,0 +1,26 @@
+---
+layout: null
+sitemap: false
+---
+# {{ site.title }}
+
+> Blog of {{ site.author.name }}, a marketing data analyst in Warsaw, Poland. He writes about marketing mix modelling (MMM), incrementality and geo experiments, measurement, and using Claude Code and other AI agents for analytics work, with the code and the charts.
+
+Each post states what he actually built or ran. Topics: marketing analytics, agentic AI, algo trading and side projects.
+
+- [About]({{ "/about/" | absolute_url }}): who he is and what the blog covers
+- [All writing]({{ "/writing/" | absolute_url }}): every post, newest first
+- [RSS feed]({{ "/feed.xml" | absolute_url }})
+
+## Posts
+{% for post in site.posts %}
+- [{{ post.title }}]({{ post.url | absolute_url }}): {{ post.description }}{% endfor %}
+
+## Topics
+{% for t in site.topics %}
+- [{{ t.name }}]({{ "/" | append: t.slug | append: "/" | absolute_url }}){% endfor %}
+
+## Elsewhere
+
+- [GitHub](https://github.com/{{ site.github_username }}): code for the projects
+- [LinkedIn](https://www.linkedin.com/in/{{ site.linkedin_username }}/)

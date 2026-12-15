@@ -4,14 +4,31 @@ description: >-
   what I learn along the way.
 url: "https://mglaz.github.io"
 baseurl: ""
-author: Maciej Głazek
+author:
+  name: Maciej Głazek
+  url: https://mglaz.github.io/about/
+
+# Used by jekyll-seo-tag to describe the site owner as a Person (sameAs links).
+social:
+  name: Maciej Głazek
+  links:
+    - https://www.linkedin.com/in/maciej-g%C5%82azek/
+    - https://github.com/mglaz
 
 github_username: mglaz
 linkedin_username: "maciej-g%C5%82azek"
 
+# Google Analytics 4 measurement ID (G-XXXXXXXXXX). Empty = no analytics, no banner.
+ga4_id: G-YEHDZMD7Z8
+
+# Google Search Console verification (HTML tag method). Keep it so the property stays verified.
+webmaster_verifications:
+  google: "ishoIxGKX_n5jqgMacxr25to8kDd7eyIsiOiE3Sigks"
+
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
+  - jekyll-sitemap
 
 permalink: /:categories/:year/:month/:day/:title/
 
@@ -51,6 +68,9 @@ defaults:
     values: { layout: project }
   - scope: { path: "" }
     values: { layout: page }
+  # Default social preview image; a post can override it with `image:` in its front matter.
+  - scope: { path: "" }
+    values: { image: /assets/img/social-preview.png }
 
 sass:
   style: compressed

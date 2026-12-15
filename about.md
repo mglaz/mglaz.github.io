@@ -1,4 +1,5 @@
 ---
+description: "About Maciej Głazek, a marketing data analyst in Warsaw working on marketing mix modelling, causal experiments and LLM-based automation."
 layout: page
 title: About
 permalink: /about/
