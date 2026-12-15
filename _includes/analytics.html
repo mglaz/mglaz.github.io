@@ -1,0 +1,49 @@
+{%- comment -%}
+Google Analytics 4 with a consent banner. Nothing from Google loads and no
+cookies are set until the visitor clicks "Accept". The choice is kept in
+localStorage; the "Cookie settings" link in the footer asks again.
+Turned off until `ga4_id` is set in _config.yml.
+{%- endcomment -%}
+{%- if site.ga4_id and jekyll.environment == "production" -%}
+<div class="consent" id="consent" role="dialog" aria-label="Cookie consent" hidden>
+  <p>Can I use Google Analytics cookies to see which posts people read? Nothing is tracked unless you accept.</p>
+  <div class="consent-buttons">
+    <button type="button" class="button primary" data-consent="granted">Accept</button>
+    <button type="button" class="button" data-consent="denied">Decline</button>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = "analytics-consent", ID = "{{ site.ga4_id }}";
+  var banner = document.getElementById("consent");
+  function load() {
+    if (window.gtag) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date());
+    gtag("config", ID, { anonymize_ip: true });
+  }
+  function choose(value) {
+    try { localStorage.setItem(KEY, value); } catch (e) {}
+    banner.hidden = true;
+    if (value === "granted") load();
+    else if (window.gtag) location.reload();
+  }
+  banner.addEventListener("click", function (e) {
+    var v = e.target.getAttribute("data-consent");
+    if (v) choose(v);
+  });
+  document.addEventListener("click", function (e) {
+    if (e.target.id === "cookie-settings") { e.preventDefault(); banner.hidden = false; }
+  });
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (saved === "granted") load();
+  else if (saved !== "denied") banner.hidden = false;
+})();
+</script>
+{%- endif -%}

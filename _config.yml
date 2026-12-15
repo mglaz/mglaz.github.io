@@ -18,6 +18,13 @@ social:
 github_username: mglaz
 linkedin_username: "maciej-g%C5%82azek"
 
+# Google Analytics 4 measurement ID (G-XXXXXXXXXX). Empty = no analytics, no banner.
+ga4_id:
+
+# Google Search Console: uncomment and paste the content="..." value of its HTML tag.
+# webmaster_verifications:
+#   google: ""
+
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
