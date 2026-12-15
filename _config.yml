@@ -21,9 +21,9 @@ linkedin_username: "maciej-g%C5%82azek"
 # Google Analytics 4 measurement ID (G-XXXXXXXXXX). Empty = no analytics, no banner.
 ga4_id: G-YEHDZMD7Z8
 
-# Google Search Console: uncomment and paste the content="..." value of its HTML tag.
-# webmaster_verifications:
-#   google: ""
+# Google Search Console verification (HTML tag method). Keep it so the property stays verified.
+webmaster_verifications:
+  google: "ishoIxGKX_n5jqgMacxr25to8kDd7eyIsiOiE3Sigks"
 
 plugins:
   - jekyll-feed
